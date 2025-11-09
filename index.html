@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -68,6 +69,9 @@
           <div class="preview" id="preview">
             <img src="https://i.postimg.cc/47x2RJdC/eat-1237431.jpg" class="slideshow active">
             <img src="https://i.postimg.cc/nskSWsn6/nem-2856543.jpg" class="slideshow">
+            <img src="https://i.postimg.cc/bGSTNBj5/amirali-mirhashemian-jh5Xy-K4Rr3Y-unsplash.jpg" class="slideshow">
+            <img src="https://i.postimg.cc/hJQrP5qV/lucas-andrade-3Uj0Gw-Vm-Oe-Y-unsplash.jpg" class="slideshow">
+            <img src="https://i.postimg.cc/cKtm4bNb/sushmita-chatterjee-Xnb826JWd-DI-unsplash.jpg" class="slideshow">
           </div>
           <div style="margin-top:10px;display:flex;gap:8px;">
             <label class="btn" for="imageInput">Upload Image</label>
@@ -88,15 +92,17 @@
       <div class="food-gallery" id="foodGallery">
         <img src="https://i.postimg.cc/47x2RJdC/eat-1237431.jpg" />
         <img src="https://i.postimg.cc/nskSWsn6/nem-2856543.jpg" />
+        <img src="https://i.postimg.cc/bGSTNBj5/amirali-mirhashemian-jh5Xy-K4Rr3Y-unsplash.jpg" />
+        <img src="https://i.postimg.cc/hJQrP5qV/lucas-andrade-3Uj0Gw-Vm-Oe-Y-unsplash.jpg" />
+        <img src="https://i.postimg.cc/cKtm4bNb/sushmita-chatterjee-Xnb826JWd-DI-unsplash.jpg" />
       </div>
     </div>
     <footer>Built with Google Maps, Gemini & Vision APIs — © 2025</footer>
   </div>
 
   <script>
-    const GOOGLE_API_KEY = 'AIzaSyCABqWaR4pjHwPBDknEdnzlSIgk0ubhuLw';
-    const GEMINI_API_KEY = 'AIzaSyCABqWaR4pjHwPBDknEdnzlSIgk0ubhuLw';
-
+    const GOOGLE_API_KEY = 'YOUR_GOOGLE_API_KEY';
+    const GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY';
     let selectedImageBase64 = null, map, placesService, userLocation;
     const imageInput = document.getElementById('imageInput');
     const preview = document.getElementById('preview');
@@ -105,17 +111,14 @@
     const locEl = document.getElementById('loc');
     const placesList = document.getElementById('placesList');
     const aiSuggestion = document.getElementById('aiSuggestion');
-    const foodGallery = document.getElementById('foodGallery');
     const progressBarContainer = document.getElementById('progressBarContainer');
     const progressBar = document.getElementById('progressBar');
-
     const slides = document.querySelectorAll('.preview img');
     let slideIndex = 0;
     setInterval(() => {
       slides.forEach((img, i) => img.style.opacity = i === slideIndex ? 1 : 0);
       slideIndex = (slideIndex + 1) % slides.length;
-    }, 4000);
-
+    }, 2000);
     imageInput.addEventListener('change', e => {
       const file = e.target.files[0];
       if (!file) return;
@@ -126,14 +129,12 @@
       };
       reader.readAsDataURL(file);
     });
-
     detectBtn.addEventListener('click', async () => {
       if (!selectedImageBase64) return alert('Please upload an image first.');
       showProgress(true);
       await detectFoodItems(selectedImageBase64);
       showProgress(false);
     });
-
     function showProgress(state){
       progressBarContainer.style.display = state ? 'block' : 'none';
       if(state){
